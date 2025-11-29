@@ -300,8 +300,8 @@
                 <div class="input-group">
                     <label>Quiz Marks</label>
                     <div class="input-wrapper">
-                        <input type="number" id="quiz" min="0" max="4" step="0.01" placeholder="Enter marks">
-                        <span class="max-marks">/ 4</span>
+                        <input type="number" id="quiz" min="0" max="6" step="0.01" placeholder="Enter marks">
+                        <span class="max-marks">/ 6</span>
                         <span class="weightage">→ 4 marks</span>
                     </div>
                 </div>
@@ -413,7 +413,7 @@
 
             // Validate inputs
             if (surprise > 12 || mst1 > 20 || mst2 > 20 || attendance > 4 || 
-                quiz > 4 || assignment > 12 || finalExam > 160) {
+                quiz > 6 || assignment > 12 || finalExam > 160) {
                 alert('Please enter valid marks within the maximum limits!');
                 return;
             }
@@ -423,7 +423,7 @@
             const mst1Weighted = (mst1 / 20) * 9;
             const mst2Weighted = (mst2 / 20) * 9;
             const attendanceWeighted = attendance; // Already out of 4
-            const quizWeighted = quiz; // Already out of 4
+            const quizWeighted = (quiz / 6) * 4;
             const assignmentWeighted = (assignment / 12) * 10;
             const finalExamWeighted = (finalExam / 160) * 60;
 
