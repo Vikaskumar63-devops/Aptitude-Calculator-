@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aptitude Marks Calculator</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2em;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            opacity: 0.9;
+            font-size: 0.9em;
+        }
+
+        .content {
+            padding: 40px;
+        }
+
+        .section {
+            margin-bottom: 30px;
+            padding: 25px;
+            background: #f8f9fa;
+            border-radius: 15px;
+            border-left: 5px solid #667eea;
+        }
+
+        .section h2 {
+            color: #667eea;
+            margin-bottom: 20px;
+            font-size: 1.5em;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .input-group {
+            margin-bottom: 20px;
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #333;
+            font-weight: 600;
+            font-size: 0.95em;
+        }
+
+        .input-wrapper {
+            position: relative;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .input-group input {
+            flex: 1;
+            padding: 12px 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 1em;
+            transition: all 0.3s;
+        }
+
+        .input-group input:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .max-marks {
+            color: #666;
+            font-size: 0.9em;
+            white-space: nowrap;
+        }
+
+        .weightage {
+            color: #764ba2;
+            font-size: 0.85em;
+            font-weight: 600;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        button {
+            flex: 1;
+            padding: 15px;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.1em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .calculate-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .calculate-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(102, 126, 234, 0.3);
+        }
+
+        .reset-btn {
+            background: #e0e0e0;
+            color: #333;
+        }
+
+        .reset-btn:hover {
+            background: #d0d0d0;
+        }
+
+        .results {
+            margin-top: 30px;
+            padding: 30px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 15px;
+            color: white;
+            display: none;
+        }
+
+        .results.show {
+            display: block;
+            animation: slideIn 0.5s ease;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .results h3 {
+            font-size: 1.8em;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .result-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .result-item {
+            background: rgba(255,255,255,0.2);
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .result-item label {
+            display: block;
+            font-size: 0.9em;
+            opacity: 0.9;
+            margin-bottom: 5px;
+        }
+
+        .result-item .value {
+            font-size: 1.8em;
+            font-weight: bold;
+        }
+
+        .total-marks {
+            background: rgba(255,255,255,0.3);
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .total-marks .label {
+            font-size: 1.2em;
+            margin-bottom: 10px;
+        }
+
+        .total-marks .value {
+            font-size: 3em;
+            font-weight: bold;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 20px;
+            background: #f8f9fa;
+            color: #666;
+            font-size: 0.9em;
+        }
+
+        @media (max-width: 768px) {
+            .content {
+                padding: 20px;
+            }
+
+            .section {
+                padding: 15px;
+            }
+
+            .button-group {
+                flex-direction: column;
+            }
+
+            .result-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📊 Aptitude Marks Calculator</h1>
+            <p>Chandigarh University - Internal & External Assessment</p>
+            <p style="margin-top: 5px; font-size: 0.85em;">Developed by Abhi Chauhan - CU Information</p>
+        </div>
+
+        <div class="content">
+            <div class="section">
+                <h2>🎯 Internal Assessment (40 Marks)</h2>
+                
+                <div class="input-group">
+                    <label>Surprise Test Marks</label>
+                    <div class="input-wrapper">
+                        <input type="number" id="surprise" min="0" max="12" step="0.01" placeholder="Enter marks">
+                        <span class="max-marks">/ 12</span>
+                        <span class="weightage">→ 4 marks</span>
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label>MST 1 Marks</label>
+                    <div class="input-wrapper">
+                        <input type="number" id="mst1" min="0" max="20" step="0.01" placeholder="Enter marks">
+                        <span class="max-marks">/ 20</span>
+                        <span class="weightage">→ 9 marks</span>
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label>MST 2 Marks</label>
+                    <div class="input-wrapper">
+                        <input type="number" id="mst2" min="0" max="20" step="0.01" placeholder="Enter marks">
+                        <span class="max-marks">/ 20</span>
+                        <span class="weightage">→ 9 marks</span>
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label>Attendance Marks</label>
+                    <div class="input-wrapper">
+                        <input type="number" id="attendance" min="0" max="4" step="0.01" placeholder="Enter marks">
+                        <span class="max-marks">/ 4</span>
+                        <span class="weightage">→ 4 marks</span>
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label>Quiz Marks</label>
+                    <div class="input-wrapper">
+                        <input type="number" id="quiz" min="0" max="4" step="0.01" placeholder="Enter marks">
+                        <span class="max-marks">/ 4</span>
+                        <span class="weightage">→ 4 marks</span>
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label>Assignment Marks</label>
+                    <div class="input-wrapper">
+                        <input type="number" id="assignment" min="0" max="12" step="0.01" placeholder="Enter marks">
+                        <span class="max-marks">/ 12</span>
+                        <span class="weightage">→ 10 marks</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section">
+                <h2>📝 External Assessment (60 Marks)</h2>
+                
+                <div class="input-group">
+                    <label>Final Exam Marks</label>
+                    <div class="input-wrapper">
+                        <input type="number" id="finalExam" min="0" max="160" step="0.01" placeholder="Enter marks">
+                        <span class="max-marks">/ 160</span>
+                        <span class="weightage">→ 60 marks</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="button-group">
+                <button class="calculate-btn" onclick="calculateMarks()">Calculate Total Marks</button>
+                <button class="reset-btn" onclick="resetForm()">Reset</button>
+            </div>
+
+            <div class="results" id="results">
+                <h3>📈 Your Results</h3>
+                <div class="result-grid">
+                    <div class="result-item">
+                        <label>Surprise Test</label>
+                        <div class="value" id="surpriseWeighted">0</div>
+                        <small>out of 4</small>
+                    </div>
+                    <div class="result-item">
+                        <label>MST 1</label>
+                        <div class="value" id="mst1Weighted">0</div>
+                        <small>out of 9</small>
+                    </div>
+                    <div class="result-item">
+                        <label>MST 2</label>
+                        <div class="value" id="mst2Weighted">0</div>
+                        <small>out of 9</small>
+                    </div>
+                    <div class="result-item">
+                        <label>Attendance</label>
+                        <div class="value" id="attendanceWeighted">0</div>
+                        <small>out of 4</small>
+                    </div>
+                    <div class="result-item">
+                        <label>Quiz</label>
+                        <div class="value" id="quizWeighted">0</div>
+                        <small>out of 4</small>
+                    </div>
+                    <div class="result-item">
+                        <label>Assignment</label>
+                        <div class="value" id="assignmentWeighted">0</div>
+                        <small>out of 10</small>
+                    </div>
+                    <div class="result-item">
+                        <label>Final Exam</label>
+                        <div class="value" id="finalExamWeighted">0</div>
+                        <small>out of 60</small>
+                    </div>
+                </div>
+
+                <div class="result-grid" style="margin-top: 20px;">
+                    <div class="result-item">
+                        <label>Internal Marks</label>
+                        <div class="value" id="internalTotal">0</div>
+                        <small>out of 40</small>
+                    </div>
+                    <div class="result-item">
+                        <label>External Marks</label>
+                        <div class="value" id="externalTotal">0</div>
+                        <small>out of 60</small>
+                    </div>
+                </div>
+
+                <div class="total-marks">
+                    <div class="label">🏆 Total Marks</div>
+                    <div class="value" id="totalMarks">0</div>
+                    <small>out of 100</small>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>© 2024 Aptitude Marks Calculator | Made with ❤️ by Abhi Chauhan - CU Information</p>
+            <p style="margin-top: 5px;">Chandigarh University</p>
+        </div>
+    </div>
+
+    <script>
+        function calculateMarks() {
+            const surprise = parseFloat(document.getElementById('surprise').value) || 0;
+            const mst1 = parseFloat(document.getElementById('mst1').value) || 0;
+            const mst2 = parseFloat(document.getElementById('mst2').value) || 0;
+            const attendance = parseFloat(document.getElementById('attendance').value) || 0;
+            const quiz = parseFloat(document.getElementById('quiz').value) || 0;
+            const assignment = parseFloat(document.getElementById('assignment').value) || 0;
+            const finalExam = parseFloat(document.getElementById('finalExam').value) || 0;
+
+            // Validate inputs
+            if (surprise > 12 || mst1 > 20 || mst2 > 20 || attendance > 4 || 
+                quiz > 4 || assignment > 12 || finalExam > 160) {
+                alert('Please enter valid marks within the maximum limits!');
+                return;
+            }
+
+            // Calculate weighted marks
+            const surpriseWeighted = (surprise / 12) * 4;
+            const mst1Weighted = (mst1 / 20) * 9;
+            const mst2Weighted = (mst2 / 20) * 9;
+            const attendanceWeighted = attendance; // Already out of 4
+            const quizWeighted = quiz; // Already out of 4
+            const assignmentWeighted = (assignment / 12) * 10;
+            const finalExamWeighted = (finalExam / 160) * 60;
+
+            // Calculate totals
+            const internalTotal = surpriseWeighted + mst1Weighted + mst2Weighted + 
+                                attendanceWeighted + quizWeighted + assignmentWeighted;
+            const externalTotal = finalExamWeighted;
+            const totalMarks = internalTotal + externalTotal;
+
+            // Display results
+            document.getElementById('surpriseWeighted').textContent = surpriseWeighted.toFixed(2);
+            document.getElementById('mst1Weighted').textContent = mst1Weighted.toFixed(2);
+            document.getElementById('mst2Weighted').textContent = mst2Weighted.toFixed(2);
+            document.getElementById('attendanceWeighted').textContent = attendanceWeighted.toFixed(2);
+            document.getElementById('quizWeighted').textContent = quizWeighted.toFixed(2);
+            document.getElementById('assignmentWeighted').textContent = assignmentWeighted.toFixed(2);
+            document.getElementById('finalExamWeighted').textContent = finalExamWeighted.toFixed(2);
+            document.getElementById('internalTotal').textContent = internalTotal.toFixed(2);
+            document.getElementById('externalTotal').textContent = externalTotal.toFixed(2);
+            document.getElementById('totalMarks').textContent = totalMarks.toFixed(2);
+
+            // Show results
+            document.getElementById('results').classList.add('show');
+            
+            // Scroll to results
+            document.getElementById('results').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+
+        function resetForm() {
+            document.getElementById('surprise').value = '';
+            document.getElementById('mst1').value = '';
+            document.getElementById('mst2').value = '';
+            document.getElementById('attendance').value = '';
+            document.getElementById('quiz').value = '';
+            document.getElementById('assignment').value = '';
+            document.getElementById('finalExam').value = '';
+            document.getElementById('results').classList.remove('show');
+        }
+
+        // Allow Enter key to calculate
+        document.querySelectorAll('input').forEach(input => {
+            input.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    calculateMarks();
+                }
+            });
+        });
+    </script>
+</body>
+</html>
